@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+</head>
+<body>
+  <h1>Tab Manager Icons</h1>
+  <p>Right-click each icon and "Save image as..." to save them:</p>
+
+  <div style="display: flex; gap: 20px; margin: 20px 0;">
+    <div>
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <p>icon16.png</p>
+    </div>
+    <div>
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <p>icon48.png</p>
+    </div>
+    <div>
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <p>icon128.png</p>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#4a90d9';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.15);
+      ctx.fill();
+
+      // Tab shape
+      const padding = size * 0.2;
+      const tabWidth = size * 0.6;
+      const tabHeight = size * 0.15;
+
+      ctx.fillStyle = '#fff';
+
+      // Tab bar
+      ctx.fillRect(padding, padding, tabWidth, tabHeight);
+
+      // Tab content area
+      ctx.fillRect(padding, padding + tabHeight, size - padding * 2, size - padding * 2 - tabHeight);
+
+      // Clock symbol
+      const centerX = size / 2;
+      const centerY = size / 2 + size * 0.1;
+      const radius = size * 0.2;
+
+      ctx.strokeStyle = '#4a90d9';
+      ctx.lineWidth = size * 0.06;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Clock hands
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.lineTo(centerX, centerY - radius * 0.6);
+      ctx.moveTo(centerX, centerY);
+      ctx.lineTo(centerX + radius * 0.5, centerY);
+      ctx.stroke();
+    }
+
+    drawIcon('icon16', 16);
+    drawIcon('icon48', 48);
+    drawIcon('icon128', 128);
+  </script>
+</body>
+</html>
