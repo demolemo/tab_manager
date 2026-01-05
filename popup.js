@@ -2,6 +2,7 @@
 const enabledCheckbox = document.getElementById('enabled');
 const timeoutSlider = document.getElementById('timeout-slider');
 const timeoutInput = document.getElementById('timeout');
+const exportFormatSelect = document.getElementById('export-format');
 const newDomainInput = document.getElementById('new-domain');
 const addDomainBtn = document.getElementById('add-domain-btn');
 const whitelistEl = document.getElementById('whitelist');
@@ -11,7 +12,8 @@ const tabCountEl = document.getElementById('tab-count');
 const DEFAULT_SETTINGS = {
   enabled: true,
   timeoutMinutes: 60,
-  whitelist: []
+  whitelist: [],
+  exportFormat: 'markdown'
 };
 
 // Load and display current settings
@@ -21,6 +23,7 @@ async function loadSettings() {
   enabledCheckbox.checked = settings.enabled;
   timeoutSlider.value = settings.timeoutMinutes;
   timeoutInput.value = settings.timeoutMinutes;
+  exportFormatSelect.value = settings.exportFormat || 'markdown';
 
   renderWhitelist(settings.whitelist);
 }
@@ -136,6 +139,10 @@ newDomainInput.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') {
     addDomain();
   }
+});
+
+exportFormatSelect.addEventListener('change', () => {
+  saveSettings({ exportFormat: exportFormatSelect.value });
 });
 
 // Initialize
